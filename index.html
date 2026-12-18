@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angampora Academy | අංගම්පොර ශාලාව</title>
+<meta name="description" content="Learn Angampora, Sri Lanka's ancient warrior martial art. Unarmed combat, traditional weaponry, and meditation & healing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0f0f;
+    --bg-2:#171717;
+    --bg-3:#1f1f1f;
+    --red:#991b1b;
+    --red-bright:#b91c1c;
+    --gold:#d4af37;
+    --gold-soft:#e6c964;
+    --cream:#f5efe0;
+    --muted:#b9b2a0;
+    --radius:14px;
+    --nav-h:72px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+  body{
+    font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--cream);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.logo{font-family:'Cinzel','Noto Sans Sinhala',serif;letter-spacing:.04em}
+  body.si h1,body.si h2,body.si h3,body.si .logo{font-family:'Noto Sans Sinhala','Cinzel',serif;letter-spacing:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{width:min(1180px,92%);margin-inline:auto}
+  section{padding:96px 0;position:relative}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    padding:.95rem 2rem;border-radius:999px;border:2px solid var(--gold);
+    font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
+    cursor:pointer;transition:all .3s ease;font-family:inherit;
+  }
+  .btn-gold{background:var(--gold);color:#111}
+  .btn-gold:hover{background:transparent;color:var(--gold);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--gold)}
+  .btn-outline:hover{background:var(--gold);color:#111;transform:translateY(-2px)}
+  .btn-red{background:var(--red);border-color:var(--red);color:var(--cream)}
+  .btn-red:hover{background:var(--red-bright);border-color:var(--gold);transform:translateY(-2px)}
+  .btn-wa{background:#25D366;border-color:#25D366;color:#06260f}
+  .btn-wa:hover{background:transparent;color:#25D366;transform:translateY(-2px)}
+
+  /* ---------- Section headings ---------- */
+  .section-head{text-align:center;max-width:720px;margin:0 auto 56px}
+  .eyebrow{color:var(--gold);font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;font-weight:600}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:.5rem 0 1rem;color:var(--cream)}
+  .section-head p{color:var(--muted)}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+  .ornament::before,.ornament::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .ornament::after{background:linear-gradient(270deg,transparent,var(--gold))}
+  .ornament span{width:10px;height:10px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 0 4px rgba(212,175,55,.2)}
+
+  /* ---------- Navbar ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);
+    background:rgba(15,15,15,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(212,175,55,.25);
+    transition:background .3s;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:100%}
+  .logo{display:flex;align-items:center;gap:.7rem;font-weight:900;font-size:1.15rem;color:var(--gold)}
+  .logo svg{width:34px;height:34px;flex:none}
+  .logo small{display:block;font-size:.62rem;letter-spacing:.25em;color:var(--muted);font-weight:500;margin-top:-2px}
+  .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+  .nav-links a{font-size:.88rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);position:relative;padding:.3rem 0;transition:color .3s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--gold);transition:width .3s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .lang-btn{
+    background:transparent;border:1px solid var(--gold);color:var(--gold);
+    padding:.4rem 1rem;border-radius:999px;cursor:pointer;font-weight:600;font-size:.85rem;
+    font-family:'Noto Sans Sinhala','Inter',sans-serif;transition:all .3s;
+  }
+  .lang-btn:hover{background:var(--gold);color:#111}
+  .menu-toggle{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px;position:relative}
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{
+    content:"";position:absolute;left:8px;right:8px;height:2px;background:var(--gold);transition:.3s
+  }
+  .menu-toggle span{top:19px}
+  .menu-toggle span::before{left:0;right:0;top:-7px}
+  .menu-toggle span::after{left:0;right:0;top:7px}
+  .menu-toggle.open span{background:transparent}
+  .menu-toggle.open span::before{top:0;transform:rotate(45deg)}
+  .menu-toggle.open span::after{top:0;transform:rotate(-45deg)}
+  .nav-right{display:flex;align-items:center;gap:1rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;text-align:center;
+    padding:calc(var(--nav-h) + 40px) 0 80px;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(153,27,27,.55),transparent 60%),
+      radial-gradient(circle at 15% 85%,rgba(212,175,55,.12),transparent 40%),
+      radial-gradient(circle at 85% 80%,rgba(153,27,27,.25),transparent 45%),
+      linear-gradient(180deg,#0f0f0f 0%,#140909 100%);
+    overflow:hidden;
+  }
+  /* To use a photo banner, uncomment and set your URL:
+  .hero{background-image:linear-gradient(rgba(15,15,15,.75),rgba(15,15,15,.9)),url('YOUR-IMAGE-URL.jpg');background-size:cover;background-position:center} */
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;
+    background-image:repeating-linear-gradient(45deg,var(--gold) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 26px);
+  }
+  .hero .container{position:relative;z-index:1}
+  .hero .tag{
+    display:inline-block;border:1px solid var(--gold);color:var(--gold);
+    padding:.4rem 1.2rem;border-radius:999px;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.6rem;
+    background:rgba(212,175,55,.06);
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,7vw,5rem);line-height:1.1;font-weight:900;margin-bottom:1.2rem;
+    background:linear-gradient(180deg,#fff3c4,var(--gold) 55%,#9c7a14);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .si-title{font-family:'Noto Sans Sinhala',serif;font-size:clamp(1.4rem,3.5vw,2.2rem);color:var(--cream);margin-bottom:1.2rem;font-weight:500}
+  .hero p.sub{max-width:720px;margin:0 auto 2.4rem;font-size:clamp(1rem,2vw,1.2rem);color:var(--muted)}
+  .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .hero-stats{display:flex;justify-content:center;gap:clamp(1.5rem,6vw,4rem);margin-top:4rem;flex-wrap:wrap}
+  .stat strong{display:block;font-family:'Cinzel',serif;font-size:2rem;color:var(--gold)}
+  .stat span{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:24px;height:40px;border:2px solid rgba(212,175,55,.6);border-radius:14px;z-index:1}
+  .scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--gold);border-radius:2px;animation:scrollDot 1.8s infinite}
+  @keyframes scrollDot{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+  /* ---------- About ---------- */
+  #history{background:var(--bg-2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-visual{
+    position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;
+    border:1px solid rgba(212,175,55,.4);
+    background:
+      radial-gradient(circle at 50% 35%,rgba(212,175,55,.25),transparent 55%),
+      linear-gradient(160deg,var(--red) 0%,#3a0c0c 60%,#120606 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .about-visual::after{content:"";position:absolute;inset:14px;border:1px solid rgba(212,175,55,.5);border-radius:8px;pointer-events:none}
+  .about-visual .glyph{font-family:'Noto Sans Sinhala',serif;font-size:clamp(4rem,12vw,7rem);color:var(--gold);text-shadow:0 0 40px rgba(212,175,55,.35);position:relative;z-index:1}
+  .about-text h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin:.4rem 0 1.2rem;color:var(--gold)}
+  .about-text p{color:var(--muted);margin-bottom:1.2rem}
+  .pillars{display:grid;gap:14px;margin-top:1.6rem}
+  .pillar{display:flex;gap:16px;padding:16px 18px;background:var(--bg-3);border-left:3px solid var(--red);border-radius:8px;transition:all .3s}
+  .pillar:hover{border-left-color:var(--gold);transform:translateX(6px)}
+  .pillar .ico{font-size:1.6rem;flex:none;line-height:1.2}
+  .pillar h3{font-size:1rem;color:var(--cream);margin-bottom:2px}
+  .pillar p{margin:0;font-size:.92rem}
+
+  /* ---------- Cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{
+    background:linear-gradient(180deg,var(--bg-3),var(--bg-2));
+    border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    padding:36px 30px;position:relative;overflow:hidden;
+    transition:border-color .35s,transform .35s,box-shadow .35s;
+  }
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
+  .card:hover{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--gold)}
+  .card .level{display:inline-block;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,175,55,.5);padding:.2rem .8rem;border-radius:999px;margin-bottom:1.2rem}
+  .card .icon{font-size:2.6rem;margin-bottom:.8rem}
+  .card h3{font-size:1.35rem;color:var(--cream);margin-bottom:.3rem}
+  .card .si-sub{font-family:'Noto Sans Sinhala',serif;color:var(--gold);font-size:1rem;margin-bottom:1rem}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+  .card ul{list-style:none;margin-bottom:1.5rem}
+  .card li{position:relative;padding-left:1.4rem;font-size:.9rem;margin-bottom:.4rem}
+  .card li::before{content:"◆";position:absolute;left:0;color:var(--red-bright);font-size:.65rem;top:.35rem}
+  .card .meta{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;font-size:.85rem;color:var(--muted)}
+  .card .meta b{color:var(--gold);font-weight:600}
+  #classes{background:var(--bg)}
+
+  /* ---------- Gallery ---------- */
+  #gallery{background:var(--bg-2)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+  .g-item{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,#2a0e0e,#151515);transition:border-color .3s}
+  .g-item.wide{grid-column:span 2}
+  .g-item.tall{grid-row:span 2}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:saturate(.85) brightness(.85)}
+  .g-item:hover{border-color:var(--gold)}
+  .g-item:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1)}
+  .g-item::after{content:attr(data-caption);position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-size:.85rem;color:var(--cream);background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transform:translateY(10px);transition:.3s}
+  .g-item:hover::after{opacity:1;transform:none}
+  .gallery-note{text-align:center;margin-top:22px;font-size:.82rem;color:var(--muted)}
+  .gallery-note code{background:var(--bg-3);padding:.1rem .5rem;border-radius:4px;color:var(--gold)}
+
+  /* ---------- Events ---------- */
+  #events{background:var(--bg)}
+  .event-box{
+    display:grid;grid-template-columns:1.1fr 1fr;border-radius:var(--radius);overflow:hidden;
+    border:2px solid var(--gold);box-shadow:0 0 60px rgba(153,27,27,.25);
+  }
+  .event-main{padding:48px 44px;background:linear-gradient(135deg,var(--red) 0%,#5c1010 100%);position:relative}
+  .event-main::after{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 18px)}
+  .event-main>*{position:relative;z-index:1}
+  .badge{display:inline-block;background:var(--gold);color:#111;font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.3rem .9rem;border-radius:999px;margin-bottom:1.2rem}
+  .event-main h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.4rem}
+  .event-main .si-sub{font-family:'Noto Sans Sinhala',serif;color:var(--gold-soft);margin-bottom:1rem}
+  .event-main p{color:#f0dede;margin-bottom:1.6rem}
+  .event-details{background:var(--bg-3);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+  .detail{display:flex;gap:16px;align-items:flex-start}
+  .detail .ico{font-size:1.5rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex:none}
+  .detail small{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.7rem}
+  .detail strong{font-weight:500;font-size:1.02rem}
+  .event-details .btn{margin-top:6px;align-self:flex-start}
+
+  /* ---------- Contact ---------- */
+  #contact{background:var(--bg-2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+  .contact-info h3{font-size:1.5rem;color:var(--gold);margin-bottom:1rem}
+  .contact-info>p{color:var(--muted);margin-bottom:1.8rem}
+  .info-row{display:flex;gap:16px;margin-bottom:1.3rem;align-items:flex-start}
+  .info-row .ico{font-size:1.3rem;width:42px;height:42px;border-radius:50%;background:var(--bg-3);border:1px solid rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;flex:none}
+  .info-row small{display:block;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem}
+  .info-row a:hover{color:var(--gold)}
+  form{background:var(--bg-3);border:1px solid rgba(212,175,55,.3);border-radius:var(--radius);padding:36px 32px}
+  form h3{font-size:1.3rem;color:var(--gold);margin-bottom:1.4rem}
+  .field{margin-bottom:1.1rem}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+  input,select,textarea{
+    width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.14);border-radius:8px;
+    padding:.8rem 1rem;color:var(--cream);font:inherit;transition:border-color .3s,box-shadow .3s;
+  }
+  textarea{min-height:110px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+  select option{background:var(--bg)}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:.9rem}
+  .form-ok{display:none;margin-top:1rem;padding:.8rem 1rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.1);border-radius:6px;font-size:.9rem}
+
+  /* ---------- Footer ---------- */
+  footer{background:#080808;border-top:3px double var(--gold);padding:56px 0 28px;text-align:center}
+  footer .logo{justify-content:center;font-size:1.5rem;margin-bottom:.6rem}
+  footer .quote{font-family:'Noto Sans Sinhala','Cinzel',serif;color:var(--muted);max-width:560px;margin:0 auto 1.6rem;font-style:italic}
+  .socials{display:flex;justify-content:center;gap:14px;margin-bottom:1.8rem}
+  .socials a{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:all .3s}
+  .socials a:hover{background:var(--gold);color:#111;transform:translateY(-3px)}
+  .socials svg{width:20px;height:20px;fill:currentColor}
+  .foot-links{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+  .foot-links a:hover{color:var(--gold)}
+  .copy{font-size:.8rem;color:#7c7667;border-top:1px solid rgba(255,255,255,.08);padding-top:1.4rem}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.visible{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.25s}.d3{transition-delay:.4s}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .scroll-hint::after{animation:none}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .cards{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+    .about-grid,.contact-grid,.event-box{grid-template-columns:1fr}
+    .about-visual{aspect-ratio:16/10}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+  }
+  @media (max-width:860px){
+    .menu-toggle{display:block}
+    .nav-links{
+      position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(15,15,15,.98);border-bottom:1px solid var(--gold);
+      max-height:0;overflow:hidden;transition:max-height .4s ease;
+    }
+    .nav-links.open{max-height:420px}
+    .nav-links li{width:100%;text-align:center}
+    .nav-links a{display:block;padding:1rem}
+    .nav-links a::after{display:none}
+  }
+  @media (max-width:560px){
+    section{padding:72px 0}
+    .logo small{display:none}
+    .row2{grid-template-columns:1fr}
+    .event-main,.event-details{padding:32px 24px}
+    form{padding:28px 20px}
+    .gallery{grid-auto-rows:150px;gap:10px}
+    .hero-stats{margin-top:2.5rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="Angampora Academy">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" stroke="#d4af37" stroke-width="2"/>
+        <path d="M14 34 L34 14 M34 34 L14 14" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="5" fill="#991b1b" stroke="#d4af37" stroke-width="1.5"/>
+      </svg>
+      <span>ANGAMPORA<small data-en="ACADEMY" data-si="ශාලාව">ACADEMY</small></span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a></li>
+        <li><a href="#history" data-en="History" data-si="ඉතිහාසය">History</a></li>
+        <li><a href="#classes" data-en="Training" data-si="පුහුණුව">Training</a></li>
+        <li><a href="#gallery" data-en="Gallery" data-si="ගැලරිය">Gallery</a></li>
+        <li><a href="#contact" data-en="Contact" data-si="සම්බන්ධ වන්න">Contact</a></li>
+      </ul>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language">සිංහල</button>
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="tag" data-en="Ancient Sri Lankan Martial Art" data-si="පුරාණ ශ්‍රී ලාංකේය සටන් කලාව">Ancient Sri Lankan Martial Art</span>
+    <h1 data-en="Preserving the Warrior Heritage of Lanka" data-si="ලංකාවේ රණශූර උරුමය රකිමු">Preserving the Warrior Heritage of Lanka</h1>
+    <div class="si-title" id="heroSub2" data-en="අංගම්පොර — සිංහල රණශූරයන්ගේ උරුමය" data-si="Angampora — The Legacy of Lanka's Warriors">අංගම්පොර — සිංහල රණශූරයන්ගේ උරුමය</div>
+    <p class="sub" data-en="Step into the arena of kings. Train in the centuries-old art of Angampora: unarmed combat, traditional weaponry and the discipline of mind and body, guided by dedicated masters."
+       data-si="රජුන්ගේ අංගන මණ්ඩපයට පිවිසෙන්න. අතින් සටන, සාම්ප්‍රදායික ආයුධ හරඹ සහ කය සහ සිත දමනය කරන සියවස් ගණනක් පැරණි අංගම්පොර කලාව ගුරුවරුන්ගේ මග පෙන්වීමෙන් ඉගෙන ගන්න.">
+      Step into the arena of kings. Train in the centuries-old art of Angampora: unarmed combat, traditional weaponry and the discipline of mind and body, guided by dedicated masters.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-gold" data-en="Join Training" data-si="පුහුණුවට එක්වන්න">Join Training</a>
+      <a href="#history" class="btn btn-outline" data-en="Discover the Art" data-si="කලාව දැනගන්න">Discover the Art</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>2000+</strong><span data-en="Years of Tradition" data-si="වසරක සම්ප්‍රදාය">Years of Tradition</span></div>
+      <div class="stat"><strong>15+</strong><span data-en="Years Teaching" data-si="ඉගැන්වූ වසර">Years Teaching</span></div>
+      <div class="stat"><strong>300+</strong><span data-en="Students Trained" data-si="පුහුණු කළ ශිෂ්‍යයන්">Students Trained</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section id="history">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <!-- Replace with your own photo: <img src="YOUR-IMAGE-URL.jpg" alt="Angampora practitioner"> -->
+      <div class="glyph">අංගම්</div>
+    </div>
+    <div class="about-text reveal d2">
+      <span class="eyebrow" data-en="Our Heritage" data-si="අපගේ උරුමය">Our Heritage</span>
+      <h2 data-en="The Ancient Art of Angampora" data-si="පුරාණ අංගම්පොර කලාව">The Ancient Art of Angampora</h2>
+      <p data-en="Angampora is the indigenous martial art of Sri Lanka, traditionally practised by warriors of the island's kingdoms and passed down through families and masters. It was never only about fighting; it joined combat, healing and spiritual discipline into one complete way of life."
+         data-si="අංගම්පොර යනු ශ්‍රී ලංකාවේ දේශීය සටන් කලාවයි. එය රාජධානි සමයේ රණශූරයන් අතර පැවති, පරම්පරාවෙන් පරම්පරාවට ගුරුවරුන් හරහා පැවත ආ උරුමයකි. එය සටන් කිරීමට පමණක් නොව, සටන, සුවපත් කිරීම සහ ආධ්‍යාත්මික විනය එකට බැඳි සම්පූර්ණ ජීවන රටාවකි.">
+        Angampora is the indigenous martial art of Sri Lanka, traditionally practised by warriors of the island's kingdoms and passed down through families and masters. It was never only about fighting; it joined combat, healing and spiritual discipline into one complete way of life.</p>
+      <p data-en="At our academy, we teach it with respect for tradition, in a safe and structured setting for beginners and experienced students alike."
+         data-si="අපගේ ශාලාවේදී, ආරම්භකයන්ට මෙන්ම පළපුරුදු ශිෂ්‍යයන්ටද සම්ප්‍රදාය කෙරෙහි ගෞරවයෙන්, ආරක්ෂිත සහ ව්‍යුහගත පරිසරයක් තුළ අපි මෙය ඉගැන්වීමු.">
+        At our academy, we teach it with respect for tradition, in a safe and structured setting for beginners and experienced students alike.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ico">🥋</div>
+          <div><h3 data-en="Unarmed Combat" data-si="අතින් සටන">Unarmed Combat</h3>
+            <p data-en="Strikes, holds, locks and footwork refined over generations." data-si="පරම්පරා ගණනාවක් පිරිපහදු වූ පහරදීම්, ග්‍රහණ සහ පාද චලන.">Strikes, holds, locks and footwork refined over generations.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="ico">⚔️</div>
+          <div><h3 data-en="Traditional Weaponry" data-si="සාම්ප්‍රදායික ආයුධ">Traditional Weaponry</h3>
+            <p data-en="Disciplined training with staffs, swords and other classical weapons." data-si="දඬු, කඩු සහ අනෙකුත් සම්භාව්‍ය ආයුධ සමඟ විනයගත පුහුණුව.">Disciplined training with staffs, swords and other classical weapons.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="ico">🧘</div>
+          <div><h3 data-en="Meditation &amp; Healing" data-si="භාවනා සහ සුව කිරීම">Meditation &amp; Healing</h3>
+            <p data-en="Breath, focus and traditional knowledge of the body for recovery and balance." data-si="සුවය සහ සමතුලිතතාව සඳහා හුස්ම, අවධානය සහ ශරීරය පිළිබඳ සාම්ප්‍රදායික දැනුම.">Breath, focus and traditional knowledge of the body for recovery and balance.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAINING ================= -->
+<section id="classes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="Training Programs" data-si="පුහුණු වැඩසටහන්">Training Programs</span>
+      <h2 data-en="Choose Your Path" data-si="ඔබේ මඟ තෝරන්න">Choose Your Path</h2>
+      <p data-en="Three disciplines, taught step by step. Begin with the foundations and grow at your own pace."
+         data-si="පියවරෙන් පියවර ඉගැන්වෙන විෂය ක්ෂේත්‍ර තුනක්. පදනමෙන් ආරම්භ කර ඔබේ වේගයෙන් ඉදිරියට යන්න.">Three disciplines, taught step by step. Begin with the foundations and grow at your own pace.</p>
+      <div class="ornament"><span></span></div>
+    </div>
+    <div class="cards">
+      <article class="card reveal d1">
+        <span class="level" data-en="Beginner" data-si="ආරම්භක">Beginner</span>
+        <div class="icon">🦶</div>
+        <h3 data-en="Basic Footwork &amp; Defense" data-si="මූලික පාද චලන සහ ආරක්ෂණය">Basic Footwork &amp; Defense</h3>
+        <div class="si-sub" data-en="පාද චලන සහ ආරක්ෂණය" data-si="Basic Footwork &amp; Defense">පාද චලන සහ ආරක්ෂණය</div>
+        <p data-en="Build a strong foundation: stance, balance, movement and basic blocks and strikes."
+           data-si="ශක්තිමත් පදනමක් ගොඩනගන්න: සිටීම, සමබරතාව, චලනය සහ මූලික වැළැක්වීම් සහ පහරදීම්.">Build a strong foundation: stance, balance, movement and basic blocks and strikes.</p>
+        <ul>
+          <li data-en="Stances &amp; balance" data-si="සිටීම් සහ සමබරතාව">Stances &amp; balance</li>
+          <li data-en="Blocks, strikes &amp; evasion" data-si="වැළැක්වීම්, පහරදීම් සහ ඉවත්වීම">Blocks, strikes &amp; evasion</li>
+          <li data-en="Fitness &amp; flexibility" data-si="ශාරීරික යෝග්‍යතාව සහ නම්‍යශීලිත්වය">Fitness &amp; flexibility</li>
+        </ul>
+        <div class="meta"><span data-en="Mon · Wed · Fri" data-si="සඳු · බදා · සිකු">Mon · Wed · Fri</span><b>6:00 PM</b></div>
+      </article>
+      <article class="card reveal d2">
+        <span class="level" data-en="Intermediate" data-si="මධ්‍යම">Intermediate</span>
+        <div class="icon">⚔️</div>
+        <h3 data-en="Traditional Weaponry" data-si="ආයුධ හරඹ">Traditional Weaponry</h3>
+        <div class="si-sub" data-en="ආයුධ හරඹ" data-si="Traditional Weaponry">ආයුධ හරඹ</div>
+        <p data-en="Learn the classical weapons with proper discipline, control and respect for the art."
+           data-si="නිසි විනයක්, පාලනයක් සහ කලාව කෙරෙහි ගෞරවයක් ඇතිව සම්භාව්‍ය ආයුධ ඉගෙන ගන්න.">Learn the classical weapons with proper discipline, control and respect for the art.</p>
+        <ul>
+          <li data-en="Staff &amp; stick forms" data-si="දඬු සහ ලී ආයුධ රටා">Staff &amp; stick forms</li>
+          <li data-en="Sword &amp; shield drills" data-si="කඩුව සහ පලිහ පුහුණු">Sword &amp; shield drills</li>
+          <li data-en="Partner sparring (padded)" data-si="සහකරු සමඟ පුහුණුව (ආරක්ෂිත)">Partner sparring (padded)</li>
+        </ul>
+        <div class="meta"><span data-en="Tue · Thu" data-si="අඟහ · බ්‍රහ">Tue · Thu</span><b>6:30 PM</b></div>
+      </article>
+      <article class="card reveal d3">
+        <span class="level" data-en="All Levels" data-si="සියලු මට්ටම්">All Levels</span>
+        <div class="icon">🧘</div>
+        <h3 data-en="Meditation &amp; Healing" data-si="භාවනා සහ නිල ශාස්ත්‍රය">Meditation &amp; Healing</h3>
+        <div class="si-sub" data-en="භාවනා සහ නිල ශාස්ත්‍රය" data-si="Meditation &amp; Healing">භාවනා සහ නිල ශාස්ත්‍රය</div>
+        <p data-en="Calm the mind, control the breath and learn the traditional understanding of the body."
+           data-si="සිත සන්සුන් කර, හුස්ම පාලනය කර, ශරීරය පිළිබඳ සාම්ප්‍රදායික අවබෝධය ඉගෙන ගන්න.">Calm the mind, control the breath and learn the traditional understanding of the body.</p>
+        <ul>
+          <li data-en="Breathing &amp; focus" data-si="හුස්ම සහ අවධානය">Breathing &amp; focus</li>
+          <li data-en="Guided meditation" data-si="මඟ පෙන්වන භාවනා">Guided meditation</li>
+          <li data-en="Traditional body care" data-si="සාම්ප්‍රදායික ශරීර සුරැකුම">Traditional body care</li>
+        </ul>
+        <div class="meta"><span data-en="Sat" data-si="සෙනසුරාදා">Sat</span><b>7:00 AM</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="Gallery" data-si="ගැලරිය">Gallery</span>
+      <h2 data-en="Life at the Academy" data-si="ශාලාවේ ජීවිතය">Life at the Academy</h2>
+      <p data-en="Moments from training, demonstrations and ceremonies." data-si="පුහුණුව, ප්‍රදර්ශන සහ උත්සව අවස්ථාවන්.">Moments from training, demonstrations and ceremonies.</p>
+      <div class="ornament"><span></span></div>
+    </div>
+    <div class="gallery reveal">
+      <!-- REPLACE the src URLs below with your own photos. -->
+      <div class="g-item wide tall" data-caption="Training session"><img loading="lazy" src="https://picsum.photos/seed/angam1/900/900" alt="Training session"></div>
+      <div class="g-item" data-caption="Footwork drills"><img loading="lazy" src="https://picsum.photos/seed/angam2/600/500" alt="Footwork drills"></div>
+      <div class="g-item" data-caption="Weapons practice"><img loading="lazy" src="https://picsum.photos/seed/angam3/600/500" alt="Weapons practice"></div>
+      <div class="g-item" data-caption="Meditation"><img loading="lazy" src="https://picsum.photos/seed/angam4/600/500" alt="Meditation"></div>
+      <div class="g-item wide" data-caption="Public demonstration"><img loading="lazy" src="https://picsum.photos/seed/angam5/900/500" alt="Public demonstration"></div>
+      <div class="g-item" data-caption="Masters &amp; students"><img loading="lazy" src="https://picsum.photos/seed/angam6/600/500" alt="Masters and students"></div>
+      <div class="g-item" data-caption="Graduation ceremony"><img loading="lazy" src="https://picsum.photos/seed/angam7/600/500" alt="Graduation ceremony"></div>
+    </div>
+    <p class="gallery-note reveal">Replace the <code>src</code> of each image in the gallery section with your own photo URLs. To add a video, use a YouTube <code>&lt;iframe&gt;</code> inside any <code>.g-item</code>.</p>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section id="events">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="Events" data-si="උත්සව">Events</span>
+      <h2 data-en="Upcoming Demonstration" data-si="ඉදිරි ප්‍රදර්ශනය">Upcoming Demonstration</h2>
+      <div class="ornament"><span></span></div>
+    </div>
+    <div class="event-box reveal">
+      <div class="event-main">
+        <span class="badge" data-en="Open to the Public" data-si="සැමට විවෘතයි">Open to the Public</span>
+        <h2 data-en="Annual Angampora Exhibition" data-si="වාර්ෂික අංගම්පොර ප්‍රදර්ශනය">Annual Angampora Exhibition</h2>
+        <div class="si-sub" data-en="වාර්ෂික අංගම්පොර ප්‍රදර්ශනය" data-si="Annual Angampora Exhibition">වාර්ෂික අංගම්පොර ප්‍රදර්ශනය</div>
+        <p data-en="Watch our students and masters perform unarmed combat, weapon forms and traditional rituals. Bring your family and discover a living heritage."
+           data-si="අපගේ ශිෂ්‍යයන් සහ ගුරුවරුන් විසින් ඉදිරිපත් කරන අතින් සටන, ආයුධ රටා සහ සාම්ප්‍රදායික චාරිත්‍ර නරඹන්න. ඔබේ පවුලත් සමඟ පැමිණ ජීවමාන උරුමයක් අත්විඳින්න.">Watch our students and masters perform unarmed combat, weapon forms and traditional rituals. Bring your family and discover a living heritage.</p>
+        <a href="#contact" class="btn btn-gold" data-en="Reserve a Seat" data-si="ආසනයක් වෙන් කරන්න">Reserve a Seat</a>
+      </div>
+      <div class="event-details">
+        <!-- EDIT the date, time and location below -->
+        <div class="detail"><div class="ico">📅</div><div><small data-en="Date" data-si="දිනය">Date</small><strong data-en="Saturday, 20 February 2027" data-si="2027 පෙබරවාරි 20 වන සෙනසුරාදා">Saturday, 20 February 2027</strong></div></div>
+        <div class="detail"><div class="ico">🕓</div><div><small data-en="Time" data-si="වේලාව">Time</small><strong>4:00 PM – 7:00 PM</strong></div></div>
+        <div class="detail"><div class="ico">📍</div><div><small data-en="Location" data-si="ස්ථානය">Location</small><strong data-en="Your Venue Name, City, Sri Lanka" data-si="ඔබේ ස්ථානයේ නම, නගරය, ශ්‍රී ලංකාව">Your Venue Name, City, Sri Lanka</strong></div></div>
+        <!-- Replace the href with your real Google Maps link -->
+        <a class="btn btn-outline" id="mapBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Colombo+Sri+Lanka" data-en="View on Google Maps" data-si="Google Maps හි බලන්න">View on Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="Contact &amp; Registration" data-si="සම්බන්ධ වන්න සහ ලියාපදිංචිය">Contact &amp; Registration</span>
+      <h2 data-en="Begin Your Journey" data-si="ඔබේ ගමන ආරම්භ කරන්න">Begin Your Journey</h2>
+      <p data-en="Visit us, call us, or send an inquiry. We welcome students of every age and background."
+         data-si="අප වෙත පැමිණෙන්න, අමතන්න, හෝ විමසුමක් එවන්න. සෑම වයසකම සහ පසුබිමකම ශිෂ්‍යයන් අපි සාදරයෙන් පිළිගනිමු.">Visit us, call us, or send an inquiry. We welcome students of every age and background.</p>
+      <div class="ornament"><span></span></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3 data-en="Academy Details" data-si="ශාලාවේ තොරතුරු">Academy Details</h3>
+        <p data-en="Come watch a class before you join. The first visit is always free." data-si="සම්බන්ධ වීමට පෙර පන්තියක් නරඹන්න. පළමු පැමිණීම සෑම විටම නොමිලේ.">Come watch a class before you join. The first visit is always free.</p>
+        <!-- EDIT: address, phone, email -->
+        <div class="info-row"><div class="ico">📍</div><div><small data-en="Address" data-si="ලිපිනය">Address</small>No. 00, Your Street,<br>Your City, Sri Lanka</div></div>
+        <div class="info-row"><div class="ico">📞</div><div><small data-en="Phone" data-si="දුරකථන">Phone</small><a href="tel:+94771234567">+94 77 123 4567</a></div></div>
+        <div class="info-row"><div class="ico">✉️</div><div><small>Email</small><a href="mailto:info@yourdomain.lk">info@yourdomain.lk</a></div></div>
+        <div class="info-row"><div class="ico">🕔</div><div><small data-en="Class Hours" data-si="පන්ති වේලාවන්">Class Hours</small><span data-en="Mon–Sat · 6:00 AM – 8:00 PM" data-si="සඳුදා–සෙනසුරාදා · පෙ.ව. 6:00 – ප.ව. 8:00">Mon–Sat · 6:00 AM – 8:00 PM</span></div></div>
+        <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/94771234567?text=Hello%2C%20I%27d%20like%20to%20know%20about%20Angampora%20classes." data-en="💬 Chat on WhatsApp" data-si="💬 WhatsApp හරහා කතා කරන්න">💬 Chat on WhatsApp</a>
+      </div>
+
+      <form id="inquiryForm" class="reveal d2" novalidate>
+        <h3 data-en="Student Inquiry" data-si="ශිෂ්‍ය විමසුම">Student Inquiry</h3>
+        <div class="row2">
+          <div class="field"><label for="fname" data-en="Full Name" data-si="සම්පූර්ණ නම">Full Name</label><input id="fname" name="name" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="fphone" data-en="Phone" data-si="දුරකථන">Phone</label><input id="fphone" name="phone" type="tel" required autocomplete="tel"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="femail" data-en="Email (optional)" data-si="ඊමේල් (අත්‍යවශ්‍ය නොවේ)">Email (optional)</label><input id="femail" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="fage" data-en="Age" data-si="වයස">Age</label><input id="fage" name="age" type="number" min="5" max="90"></div>
+        </div>
+        <div class="field">
+          <label for="fprog" data-en="Program of Interest" data-si="කැමති වැඩසටහන">Program of Interest</label>
+          <select id="fprog" name="program">
+            <option value="Basic Footwork & Defense" data-en="Basic Footwork &amp; Defense" data-si="මූලික පාද චලන සහ ආරක්ෂණය">Basic Footwork &amp; Defense</option>
+            <option value="Traditional Weaponry" data-en="Traditional Weaponry" data-si="ආයුධ හරඹ">Traditional Weaponry</option>
+            <option value="Meditation & Healing" data-en="Meditation &amp; Healing" data-si="භාවනා සහ නිල ශාස්ත්‍රය">Meditation &amp; Healing</option>
+            <option value="Not sure yet" data-en="Not sure yet" data-si="තවම නිශ්චිත නැත">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field"><label for="fmsg" data-en="Message" data-si="පණිවිඩය">Message</label><textarea id="fmsg" name="message"></textarea></div>
+        <button type="submit" class="btn btn-red" style="width:100%" data-en="Send Inquiry" data-si="විමසුම යවන්න">Send Inquiry</button>
+        <p class="form-note" data-en="Submitting opens WhatsApp with your details pre-filled, so no server is needed." data-si="යැවූ විට ඔබේ විස්තර සහිතව WhatsApp විවෘත වේ; සේවාදායකයක් අවශ්‍ය නැත.">Submitting opens WhatsApp with your details pre-filled, so no server is needed.</p>
+        <div class="form-ok" id="formOk" data-en="Please enter your name and phone number." data-si="කරුණාකර ඔබේ නම සහ දුරකථන අංකය ඇතුළත් කරන්න.">Please enter your name and phone number.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="logo">ANGAMPORA ACADEMY</div>
+    <p class="quote" data-en="“Strength of body, discipline of mind, honour of heritage.”" data-si="“කයේ ශක්තිය, සිතේ විනය, උරුමයේ ගෞරවය.”">“Strength of body, discipline of mind, honour of heritage.”</p>
+    <div class="socials">
+      <!-- Replace # with your social links -->
+      <a href="#" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+      <a href="#" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.2 6a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/></svg></a>
+      <a href="#" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+      <a href="#" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.1v13.2a2.9 2.9 0 1 1-2-2.8V9.2a6 6 0 1 0 5.1 5.9V8.6a7.4 7.4 0 0 0 4.3 1.4V6.9a4.3 4.3 0 0 1-4.3-4.9z"/></svg></a>
+    </div>
+    <nav class="foot-links">
+      <a href="#home" data-en="Home" data-si="මුල් පිටුව">Home</a>
+      <a href="#history" data-en="History" data-si="ඉතිහාසය">History</a>
+      <a href="#classes" data-en="Training" data-si="පුහුණුව">Training</a>
+      <a href="#gallery" data-en="Gallery" data-si="ගැලරිය">Gallery</a>
+      <a href="#contact" data-en="Contact" data-si="සම්බන්ධ වන්න">Contact</a>
+    </nav>
+    <p class="copy">© <span id="year">2026</span> Angampora Academy · <span data-en="All rights reserved." data-si="සියලුම හිමිකම් ඇවිරිණි.">All rights reserved.</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body = document.body;
+  var langBtn = document.getElementById('langBtn');
+  var lang = 'en';
+
+  /* ---------- Language toggle ---------- */
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l === 'si' ? 'si' : 'en';
+    body.classList.toggle('si', l === 'si');
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var txt = el.getAttribute('data-' + l);
+      if (txt !== null) el.innerHTML = txt;
+    });
+    langBtn.textContent = l === 'si' ? 'English' : 'සිංහල';
+    try { localStorage.setItem('angampora-lang', l); } catch(e){}
+  }
+  langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'si' : 'en'); });
+  try {
+    var saved = localStorage.getItem('angampora-lang');
+    if (saved === 'si') applyLang('si');
+  } catch(e){}
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  function closeMenu(){ navLinks.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ---------- Scroll reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var sections = ['home','history','classes','gallery','contact'].map(function(id){ return document.getElementById(id); });
+  var links = navLinks.querySelectorAll('a');
+  function onScroll(){
+    var y = window.scrollY + 120, current = 'home';
+    sections.forEach(function(s){ if (s && s.offsetTop <= y) current = s.id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Gallery image fallback ---------- */
+  document.querySelectorAll('.g-item img').forEach(function(img){
+    img.addEventListener('error', function(){ img.style.display = 'none'; });
+  });
+
+  /* ---------- Inquiry form -> WhatsApp ---------- */
+  var WHATSAPP_NUMBER = '94771234567'; // EDIT: country code + number, no + or spaces
+  var form = document.getElementById('inquiryForm');
+  var ok = document.getElementById('formOk');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.name.value.trim(), phone = form.phone.value.trim();
+    if (!name || !phone){ ok.style.display = 'block'; return; }
+    ok.style.display = 'none';
+    var lines = [
+      'New Angampora inquiry',
+      'Name: ' + name,
+      'Phone: ' + phone,
+      form.email.value.trim() ? 'Email: ' + form.email.value.trim() : '',
+      form.age.value ? 'Age: ' + form.age.value : '',
+      'Program: ' + form.program.value,
+      form.message.value.trim() ? 'Message: ' + form.message.value.trim() : ''
+    ].filter(Boolean).join('\n');
+    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines), '_blank', 'noopener');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
